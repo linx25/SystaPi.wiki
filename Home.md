@@ -105,7 +105,7 @@ Connect to the Raspberry via SSH
 
 4.  move SystaRESTServer from /boot to /home/pi
     ```bash    
-    mv /boot/SystaRESTServer /home/pi/
+    sudo mv /boot/SystaRESTServer /home/pi/
     sudo chown -R pi:pi /home/pi/SystaRESTServer
     ```
 5. create service file /etc/systemd/system/SystaRESTServer.service
