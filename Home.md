@@ -54,8 +54,29 @@ Connect to the Raspberry via SSH
    Default credentials of Raspbain:
 
    ***User***: ```pi``` and ***Password***: ```raspberry```
+1. expand partition
 
-1. updating the system
+   open the PI’s configuration screen (in the terminal window) by typing:
+
+   ```bash 
+   sudo raspi-config
+   ```
+
+   run the bottom option just to make sure you have the latest version of the configuration software:
+
+   ***update***
+
+   run the second option:
+
+   ***expand_rootfs***
+
+   click:
+
+   ***Finish***
+
+   select ‘YES‘ when it asks for a reboot
+
+2. updating the system
    ```bash
    updating the system
    sudo apt update
@@ -65,7 +86,7 @@ Connect to the Raspberry via SSH
    sudo apt -y autoremove
    ```
 
-2. install OpenJDK build from Azul for Pi Zero (ARM 32-bit HF v6)
+3. install OpenJDK build from Azul for Pi Zero (ARM 32-bit HF v6)
 
    ```bash
    sudo mkdir /usr/lib/jvm
@@ -78,12 +99,12 @@ Connect to the Raspberry via SSH
    ```
 
 
-3.  move SystaRESTServer from /boot to /home/pi
+4.  move SystaRESTServer from /boot to /home/pi
     ```bash    
     mv /boot/SystaRESTServer /home/pi/
     sudo chown -R pi:pi /home/pi/SystaRESTServer
     ```
-4. create service file /etc/systemd/system/SystaRESTServer.service
+5. create service file /etc/systemd/system/SystaRESTServer.service
 
    ```bash
    sudo cat <<EOF >/etc/systemd/system/SystaRESTServer.service
@@ -104,7 +125,7 @@ Connect to the Raspberry via SSH
    EOF
    ```
 
-5. reload services and enable SystaRESTServer.service
+6. reload services and enable SystaRESTServer.service
 
    ```bash
    sudo systemctl --system daemon-reload
