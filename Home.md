@@ -129,7 +129,7 @@ Connect to the Raspberry via SSH
    WantedBy=multi-user.target
    ```
 
-   Save the file with ```STRG+o``` and ```ENTER```
+   Save the file with ```STRG + o``` and ```ENTER```
    
 
 
