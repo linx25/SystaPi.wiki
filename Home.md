@@ -2,7 +2,7 @@
 
 This allow you to use the S-touch app together with the SystaPi server
 
-## Configure your DNS
+## Configure your DNS 
 The DNS Name paradigma.remoteportal.de must point to the device where the exporter is running. 
 
 Check on windows:
@@ -19,8 +19,12 @@ If you are on a windows machine, open CMD and  enter ``` nslookup paradigma.remo
 3. Copy the SystaRESTServer folder and all of its content to the boot-partition.
 
 4. adjust the follwowing file in the  folder SystaRESTServer/bin/SystaREST.properties
-   don't use the default notepad to edit the file USE Notepad++ 
-   ```bash RESTAPI_INTERFACE=wlan0  ``` have to be adjusted to  ```bash RESTAPI_INTERFACE=eth0  ```
+   
+
+   Don't use the default notepad to edit the file ***USE Notepad++***
+
+
+   ```RESTAPI_INTERFACE=wlan0  ``` have to be adjusted to  ```RESTAPI_INTERFACE=eth0  ```
   
    from
    ```bash
@@ -36,9 +40,10 @@ If you are on a windows machine, open CMD and  enter ``` nslookup paradigma.remo
    RESTAPI_PORT=1337
    PARADIGMA_INTERFACE=eth0
    ```
-   
+## Raspberry OS /SSH
+Connect to the Raspberry via SSH
 
-   updating the system
+1. updating the system
    ```bash
    updating the system
    sudo apt update
@@ -48,7 +53,7 @@ If you are on a windows machine, open CMD and  enter ``` nslookup paradigma.remo
    sudo apt -y autoremove
    ```
 
-5. install OpenJDK build from Azul for Pi Zero (ARM 32-bit HF v6)
+2. install OpenJDK build from Azul for Pi Zero (ARM 32-bit HF v6)
 
    ```bash
    sudo mkdir /usr/lib/jvm
@@ -61,12 +66,12 @@ If you are on a windows machine, open CMD and  enter ``` nslookup paradigma.remo
    ```
 
 
-6.  move SystaRESTServer from /boot to /home/pi
+3.  move SystaRESTServer from /boot to /home/pi
     ```bash    
     mv /boot/SystaRESTServer /home/pi/
     sudo chown -R pi:pi /home/pi/SystaRESTServer
     ```
-7. create service file /etc/systemd/system/SystaRESTServer.service
+4. create service file /etc/systemd/system/SystaRESTServer.service
 
    ```bash
    sudo cat <<EOF >/etc/systemd/system/SystaRESTServer.service
@@ -87,7 +92,7 @@ If you are on a windows machine, open CMD and  enter ``` nslookup paradigma.remo
    EOF
    ```
 
-8. reload services and enable SystaRESTServer.service
+5. reload services and enable SystaRESTServer.service
 
    ```bash
    sudo systemctl --system daemon-reload
@@ -97,6 +102,7 @@ If you are on a windows machine, open CMD and  enter ``` nslookup paradigma.remo
    sudo systemctl enable SystaRESTServer
    ```
 
+## Windows/WebBrowser: Test if the service is available
 open this URL ```http://systapi:1337/SystaREST/status``` in a browser (or use the ip instead of systapi)
 
 
