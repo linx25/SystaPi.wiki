@@ -16,9 +16,8 @@ If you are on a windows machine, open CMD and  enter ``` nslookup paradigma.remo
 
 2. Make sure that the boot-partition of the Micro SD card is accessible via file explorer
 
-4. In the boot volume, create a file without an extension and name it ssh.
-
-5. Enable SSH 
+4. Enable SSH 
+   In the boot volume, create a file without an extension and name it ```ssh```.
 
    On Windows, right-click anywhere in the boot volume’s white space and select New > Text Document. Delete the .txt extension before you hit Enter. If 
    Windows Explorer on your computer does not show file extensions, click View and enable File name extensions in the menu bar.
@@ -51,6 +50,10 @@ If you are on a windows machine, open CMD and  enter ``` nslookup paradigma.remo
    ```
 ## Raspberry OS /SSH
 Connect to the Raspberry via SSH
+
+   Default credentials of Raspbain:
+
+   ***User***: ```pi``` and ***Password***: ```raspberry```
 
 1. updating the system
    ```bash
