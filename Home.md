@@ -12,13 +12,22 @@ If you are on a windows machine, open CMD and  enter ``` nslookup paradigma.remo
 
 
 ## Windows / manual installation
-1. Install Raspberry Pi OS following this guide. Raspberry Pi OS Lite is sufficient.
+1. Install Raspberry Pi OS following this guide. Raspberry [Raspberry Pi OS Lite](https://www.raspberrypi.org/software/operating-systems/#raspberry-pi-os-32-bit) is sufficient.
 
 2. Make sure that the boot-partition of the Micro SD card is accessible via file explorer
 
-3. Copy the SystaRESTServer folder and all of its content to the boot-partition.
+4. In the boot volume, create a file without an extension and name it ssh.
 
-4. adjust the follwowing file in the  folder SystaRESTServer/bin/SystaREST.properties
+5. Enable SSH 
+
+   On Windows, right-click anywhere in the boot volume’s white space and select New > Text Document. Delete the .txt extension before you hit Enter. If 
+   Windows Explorer on your computer does not show file extensions, click View and enable File name extensions in the menu bar.
+
+3. Download [SystaPi](https://github.com/beep-projects/SystaPi/archive/refs/heads/main.zip)
+
+4. Copy the SystaRESTServer folder and all of its content to the boot-partition.
+
+5. adjust the follwowing file in the  folder SystaRESTServer/bin/SystaREST.properties
    
 
    Don't use the default notepad to edit the file ***USE Notepad++***
