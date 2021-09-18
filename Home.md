@@ -54,29 +54,33 @@ Connect to the Raspberry via SSH
    Default credentials of Raspbain:
 
    ***User***: ```pi``` and ***Password***: ```raspberry```
-1. expand partition
+1. set hostname and expand root partition 
 
    open the PI’s configuration screen (in the terminal window) by typing:
 
    ```bash 
    sudo raspi-config
    ```
+   
+   ```1 SystemOptions```
 
-   run the bottom option just to make sure you have the latest version of the configuration software:
+   ```S4 Hostname```
+   
+   set hostname ```SystaPi ```
 
-   ***update***
+   ```6 advanced Options```
 
-   run the second option:
-
-   ***expand_rootfs***
+   ```A1 Expand Filesystem```
 
    click:
 
-   ***Finish***
+   ```Finish```
 
    select ‘YES‘ when it asks for a reboot
 
-2. updating the system
+
+
+2. reconnect via ssh and updating the system
    ```bash
    updating the system
    sudo apt update
