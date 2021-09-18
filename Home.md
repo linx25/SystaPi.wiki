@@ -105,25 +105,33 @@ Connect to the Raspberry via SSH
     sudo chown -R pi:pi /home/pi/SystaRESTServer
     ```
 5. create service file /etc/systemd/system/SystaRESTServer.service
-
    ```bash
-   sudo cat <<EOF >/etc/systemd/system/SystaRESTServer.service
+   sudo nano /etc/systemd/system/SystaRESTServer.service
+   ```
+
+   instert the following text:
+
+   ```
    [Unit]
    Description=Systa REST API Server
    Wants=network-online.target
    After=network-online.target
+   
    [Service]
    Type=simple
    User=pi
    WorkingDirectory=/home/pi/SystaRESTServer
-   ExecStart=/usr/bin/java -Dfile.encoding=UTF-8 -classpath /home/pi/SystaRESTServer/bin:/home/pi/SystaRESTServer/lib/* 
-   de.freaklamarsch.systarest.SystaRESTServer
+   ExecStart=/usr/bin/java -Dfile.encoding=UTF-8 -classpath /home/pi/SystaRESTServer/bin:/home/pi/SystaRESTServer/lib/* de.freaklamarsch.systarest.SystaRESTServer
    Restart=on-failure
    RestartSec=30s
+
    [Install]
    WantedBy=multi-user.target
-   EOF
    ```
+
+   Save the file with ```STRG+o``` and ```ENTER```
+   
+
 
 6. reload services and enable SystaRESTServer.service
 
